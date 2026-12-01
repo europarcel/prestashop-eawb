@@ -15,7 +15,7 @@ if (!defined('_PS_VERSION_')) {
 
 /**
  * @phpstan-type Locker array{id: int, carrier_id: int, name: string, address: string, carrier_name: string}
- * @phpstan-type Service array{carrier_id: int, service_id: int, logo: string}
+ * @phpstan-type Service array{carrier_id: int, service_id: int, logo?: string}
  */
 class EuroParcel extends Module
 {
@@ -88,10 +88,10 @@ class EuroParcel extends Module
         'gls_national' => ['carrier_id' => 4, 'service_id' => self::SERVICE_HOME, 'logo' => 'gls.webp'],
         'sameday' => ['carrier_id' => 6, 'service_id' => self::SERVICE_HOME, 'logo' => 'sameday.webp'],
         'bookurier' => ['carrier_id' => 5, 'service_id' => self::SERVICE_HOME, 'logo' => 'bookurier.webp'],
-        'easybox' => ['carrier_id' => 6, 'service_id' => self::SERVICE_LOCKER, 'logo' => 'easybox.webp'],
-        'fanbox' => ['carrier_id' => 3, 'service_id' => self::SERVICE_LOCKER, 'logo' => 'fanbox.webp'],
-        'dpdbox' => ['carrier_id' => 2, 'service_id' => self::SERVICE_LOCKER, 'logo' => 'dpd.webp'],
-        'carguslocker' => ['carrier_id' => 1, 'service_id' => self::SERVICE_LOCKER, 'logo' => 'cargus.webp'],
+        'easybox' => ['carrier_id' => 6, 'service_id' => self::SERVICE_LOCKER],
+        'fanbox' => ['carrier_id' => 3, 'service_id' => self::SERVICE_LOCKER],
+        'dpdbox' => ['carrier_id' => 2, 'service_id' => self::SERVICE_LOCKER],
+        'carguslocker' => ['carrier_id' => 1, 'service_id' => self::SERVICE_LOCKER],
     ];
 
     private const DEFAULT_HOME_SERVICE = 'cargus_national';
@@ -447,7 +447,7 @@ class EuroParcel extends Module
             $lockerServices[] = [
                 'key' => $key,
                 'label' => $labels[$key],
-                'logo' => $this->_path . 'views/img/' . $service['logo'],
+                'logo' => $this->getLockerNetwork($service['carrier_id'])['logo'],
                 'checked' => in_array($key, $selectedLockerTypes, true),
             ];
         }
